@@ -8,24 +8,19 @@ const BRAND = {
 // Tabs configuration - єдине джерело правди
 const TABS = [
     { id: 'ideas', label: 'Ідеї MVP' },
-    { id: 'fix', label: '🧹 Data Audit → Clean Sheet' },
-    { id: 'dashboard', label: '📊 Board Snapshot → Dashboard' },
-    { id: 'forecast', label: '🔔 Weekly Brief → Forecast & Alerts' },
-    { id: 'kpi', label: '🎯 Measurement System → KPI Pack' },
-    { id: 'pipeline', label: '📘 Sales Operating System → Playbook' },
-    { id: 'team', label: '👥 Команда' }
+    { id: 'fix', label: 'Fix My Sheet → Data Quality' },
+    { id: 'dashboard', label: 'Excel → BI Dashboard' },
+    { id: 'forecast', label: 'Forecast & Alerts → Weekly Brief' },
+    { id: 'kpi', label: 'KPI Pack → Measurement System' },
+    { id: 'pipeline', label: 'Playbook → Sales Operating System' },
+    { id: 'team', label: 'Команда' }
 ];
 
-// Tab labels configuration (legacy, можна видалити пізніше)
-const TAB_LABELS = {
-    ideas: 'Ідеї MVP',
-    fix: 'Data Audit → Clean Sheet',
-    dashboard: 'Board Snapshot → Dashboard',
-    forecast: 'Weekly Brief → Forecast & Alerts',
-    kpi: 'Measurement System → KPI Pack',
-    pipeline: 'Sales Operating System → Playbook',
-    team: 'Команда'
-};
+// Helper function to get tab label by id
+function getTabLabel(tabId) {
+    const tab = TABS.find(t => t.id === tabId);
+    return tab ? tab.label : '';
+}
 
 // Мок-дані та стан додатку
 const state = {
@@ -926,6 +921,7 @@ function renderIdeasTab() {
             </div>
             <div class="idea-card-header">
                 <h3 class="idea-card-title">Варіант ${variant.number}: ${variant.title}</h3>
+                ${variant.targetTab ? `<p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem; margin-bottom: 0;">Відкрити демо-вкладку: <strong>${getTabLabel(variant.targetTab)}</strong></p>` : ''}
             </div>
             <p class="idea-card-tldr">${variant.tldr}</p>
             
@@ -963,6 +959,13 @@ function renderIdeasTab() {
                     ${variant.upsell.map(item => `<li>${item}</li>`).join('')}
                 </ul>
             </div>
+            ${variant.targetTab ? `
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <button class="btn btn-primary" onclick="setActiveTab('${variant.targetTab}')" style="width: 100%;">
+                    Спробувати цей варіант →
+                </button>
+            </div>
+            ` : ''}
         </div>
     `).join('');
     
@@ -1067,7 +1070,7 @@ function renderFixTab() {
         // Початковий стан
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.fix}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('fix')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
                     За 7 секунд демо ми показуємо формат результату, який BA робить за 2–3 тижні.<br>
                     Вихід: Executive Summary → Findings → Root Causes → Recommendations + Data Policy.
@@ -1149,7 +1152,7 @@ function renderFixTab() {
         
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.fix}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('fix')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
                     За 7 секунд демо ми показуємо формат результату, який BA робить за 2–3 тижні.<br>
                     Вихід: Executive Summary → Findings → Root Causes → Recommendations + Data Policy.
@@ -1275,7 +1278,7 @@ function renderDashboardTab() {
         // Початковий стан
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.dashboard}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('dashboard')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
                     Швидкий зріз продажів: воронка, конверсії, ризики, і 3 рішення на тиждень.<br>
                     Формат заміняє BA part-time для стартапів без бюджету на full-time.
@@ -1479,7 +1482,7 @@ function renderForecastTab() {
         // Початковий стан
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.forecast}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('forecast')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
                     Прогноз на 30/60 днів + сигнали ризику в пайплайні.<br>
                     Ви отримуєте список дій на тиждень замість 20 графіків.
@@ -1564,7 +1567,7 @@ function renderForecastTab() {
         
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.forecast}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('forecast')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
                     Прогноз на 30/60 днів + сигнали ризику в пайплайні.<br>
                     Ви отримуєте список дій на тиждень замість 20 графіків.
@@ -1667,7 +1670,7 @@ function renderKpiBuilderTab() {
         
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.kpi}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('kpi')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
                     Набір KPI під ваш тип бізнесу + визначення + мінімальні дані для збору.<br>
                     Ви отримуєте KPI-документ як артефакт BA за 2–3 тижні — у демо за 7 секунд.
@@ -1770,7 +1773,7 @@ function renderKpiBuilderTab() {
         
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.kpi}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('kpi')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
                     Набір KPI під ваш тип бізнесу + визначення + мінімальні дані для збору.<br>
                     Ви отримуєте KPI-документ як артефакт BA за 2–3 тижні — у демо за 7 секунд.
@@ -1893,7 +1896,7 @@ function renderPipelinePlaybookTab() {
         // Початковий стан
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.pipeline}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('pipeline')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
                     Еталонний пайплайн + правила дисципліни + ритуали команди.<br>
                     Це заміна Sales Ops/BA part-time для стартапів без бюджету на full-time.
@@ -1983,7 +1986,7 @@ function renderPipelinePlaybookTab() {
         
         container.innerHTML = `
             <div class="card">
-                <h1 class="card-title" style="margin-bottom: 0.5rem;">${TAB_LABELS.pipeline}</h1>
+                <h1 class="card-title" style="margin-bottom: 0.5rem;">${getTabLabel('pipeline')}</h1>
                 <p style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
                     Еталонний пайплайн + правила дисципліни + ритуали команди.<br>
                     Це заміна Sales Ops/BA part-time для стартапів без бюджету на full-time.
